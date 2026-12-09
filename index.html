@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project SLOC</title>
+    <meta
+      name="description"
+      content="Track where emergency vehicles are headed."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">S</span>
+          <div>
+            <p class="brand-name">Project SLOC</p>
+            <p class="brand-tag">Emergency vehicle destinations</p>
+          </div>
+        </div>
+        <nav class="top-nav" aria-label="Primary">
+          <button type="button" class="nav-link is-active" data-view="board">
+            Board
+          </button>
+          <button type="button" class="nav-link" data-view="assign">
+            Assign
+          </button>
+          <button type="button" class="nav-link" data-view="units">Units</button>
+          <button type="button" class="nav-link" data-view="log">Log</button>
+        </nav>
+      </header>
+
+      <div class="shell">
+        <aside class="side" aria-label="Destination status">
+          <p class="side-label">Status</p>
+          <nav class="side-nav">
+            <button type="button" class="side-link is-active" data-filter="all">
+              All units
+            </button>
+            <button type="button" class="side-link" data-filter="enroute">
+              En route
+            </button>
+            <button type="button" class="side-link" data-filter="onscene">
+              On scene
+            </button>
+            <button type="button" class="side-link" data-filter="staged">
+              Staged
+            </button>
+            <button type="button" class="side-link" data-filter="returning">
+              Returning
+            </button>
+            <button type="button" class="side-link" data-filter="available">
+              Available
+            </button>
+          </nav>
+        </aside>
+
+        <main class="stage" id="stage">
+          <section class="view is-visible" data-view-panel="board">
+            <div class="stage-head">
+              <div>
+                <h1>Destinations</h1>
+                <p id="board-count">Where each unit is headed right now.</p>
+              </div>
+            </div>
+            <ul id="board-list" class="run-list"></ul>
+            <p id="board-empty" class="empty" hidden>
+              No units in this status.
+            </p>
+          </section>
+
+          <section class="view" data-view-panel="assign" hidden>
+            <div class="stage-head">
+              <div>
+                <h1>Assign a destination</h1>
+                <p>Send a unit to an address. It shows up on the board immediately.</p>
+              </div>
+            </div>
+            <form id="assign-form" class="assign-form">
+              <label>
+                Unit
+                <input id="unit" name="unit" type="text" maxlength="40" required placeholder="Engine 12" autocomplete="off" />
+              </label>
+              <label>
+                Destination
+                <input id="destination" name="destination" type="text" maxlength="160" required placeholder="410 Market St" autocomplete="off" />
+              </label>
+              <div class="form-row">
+                <label>
+                  Kind
+                  <select id="kind" name="kind">
+                    <option>Engine</option>
+                    <option>Ladder</option>
+                    <option>Medic</option>
+                    <option>Rescue</option>
+                    <option>Battalion</option>
+                  </select>
+                </label>
+                <label>
+                  ETA (minutes)
+                  <input id="eta" name="eta" type="number" min="0" max="180" placeholder="6" />
+                </label>
+              </div>
+              <button type="submit" class="primary">Put on the board</button>
+              <p id="assign-hint" class="hint" role="status"></p>
+            </form>
+          </section>
+
+          <section class="view" data-view-panel="units" hidden>
+            <div class="stage-head">
+              <div>
+                <h1>Units</h1>
+                <p>Roster of vehicles currently on the tracker.</p>
+              </div>
+            </div>
+            <ul id="unit-list" class="run-list"></ul>
+          </section>
+
+          <section class="view" data-view-panel="log" hidden>
+            <div class="stage-head">
+              <div>
+                <h1>Log</h1>
+                <p>Latest destination changes, newest first.</p>
+              </div>
+            </div>
+            <ul id="log-list" class="log-list"></ul>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

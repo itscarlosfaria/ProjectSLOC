@@ -1,0 +1,246 @@
+{
+  "places": [
+    {
+      "id": "fs-brea-1",
+      "kind": "fire",
+      "name": "Brea Station 1",
+      "place": "555 N Berry St",
+      "lat": 33.9271765,
+      "lng": -117.9067385
+    },
+    {
+      "id": "fs-brea-2",
+      "kind": "fire",
+      "name": "Brea Station 2",
+      "place": "200 N Brea Blvd",
+      "lat": 33.921397,
+      "lng": -117.897553
+    },
+    {
+      "id": "fs-brea-3",
+      "kind": "fire",
+      "name": "Brea Station 3",
+      "place": "2600 E Santa Fe Rd",
+      "lat": 33.924214,
+      "lng": -117.8638
+    },
+    {
+      "id": "fs-brea-4",
+      "kind": "fire",
+      "name": "Brea Station 4",
+      "place": "198 Olinda Pl",
+      "lat": 33.9280394,
+      "lng": -117.8031976
+    },
+    {
+      "id": "fs-placentia-1",
+      "kind": "fire",
+      "name": "Placentia Station 1",
+      "place": "110 S Bradford Ave",
+      "lat": 33.871885,
+      "lng": -117.8704071
+    },
+    {
+      "id": "fs-placentia-2",
+      "kind": "fire",
+      "name": "Placentia Station 2",
+      "place": "1530 Valencia Ave",
+      "lat": 33.8902718,
+      "lng": -117.8544387
+    },
+    {
+      "id": "fs-yl-10",
+      "kind": "fire",
+      "name": "Yorba Linda Station 10",
+      "place": "18422 Lemon Dr",
+      "lat": 33.8912102,
+      "lng": -117.8123085
+    },
+    {
+      "id": "fs-yl-32",
+      "kind": "fire",
+      "name": "Yorba Linda Station 32",
+      "place": "20990 Yorba Linda Blvd",
+      "lat": 33.8906857,
+      "lng": -117.7658436
+    },
+    {
+      "id": "hosp-placentia",
+      "kind": "hospital",
+      "name": "UCI Health Placentia-Linda",
+      "place": "1301 N Rose Dr",
+      "lat": 33.886559,
+      "lng": -117.8432499
+    },
+    {
+      "id": "hosp-stjude",
+      "kind": "hospital",
+      "name": "Providence St. Jude",
+      "place": "101 E Valencia Mesa Dr, Fullerton",
+      "lat": 33.8946601,
+      "lng": -117.9270646
+    },
+    {
+      "id": "hosp-anaheim",
+      "kind": "hospital",
+      "name": "Anaheim Regional",
+      "place": "1111 W La Palma Ave",
+      "lat": 33.848169,
+      "lng": -117.9344017
+    },
+    {
+      "id": "pd-brea",
+      "kind": "police",
+      "name": "Brea Police",
+      "place": "1 Civic Center Cir",
+      "lat": 33.91688,
+      "lng": -117.889
+    },
+    {
+      "id": "pd-placentia",
+      "kind": "police",
+      "name": "Placentia Police",
+      "place": "401 E Chapman Ave",
+      "lat": 33.874,
+      "lng": -117.8576
+    },
+    {
+      "id": "pd-fullerton",
+      "kind": "police",
+      "name": "Fullerton Police",
+      "place": "237 W Commonwealth",
+      "lat": 33.87086,
+      "lng": -117.9281
+    }
+  ],
+  "units": {
+    "battalion-1": {
+      "name": "Battalion 1",
+      "status": "At station",
+      "place": "Brea Civic Center",
+      "lat": 33.9174,
+      "lng": -117.8886,
+      "dest": null
+    },
+    "chief-1": {
+      "name": "Chief 1",
+      "status": "Staging",
+      "place": "Rose Dr, south of you",
+      "lat": 33.9068,
+      "lng": -117.8524,
+      "dest": null
+    },
+    "engine-1": {
+      "name": "Engine 1",
+      "status": "At station",
+      "place": "Brea Station 1",
+      "lat": 33.92735,
+      "lng": -117.9064,
+      "dest": null
+    },
+    "engine-2": {
+      "name": "Engine 2",
+      "status": "At station",
+      "place": "Brea Station 2",
+      "lat": 33.92155,
+      "lng": -117.8972,
+      "dest": null
+    },
+    "engine-3": {
+      "name": "Engine 3",
+      "status": "At station",
+      "place": "Brea Station 3",
+      "lat": 33.9244,
+      "lng": -117.8634,
+      "dest": null
+    },
+    "engine-4": {
+      "name": "Engine 4",
+      "status": "At station",
+      "place": "Brea Station 4",
+      "lat": 33.9282,
+      "lng": -117.8028,
+      "dest": null
+    },
+    "engine-7": {
+      "name": "Engine 7",
+      "status": "En route",
+      "place": "Imperial Hwy, east of you",
+      "lat": 33.9096,
+      "lng": -117.8488,
+      "dest": null
+    },
+    "engine-10": {
+      "name": "Engine 10",
+      "status": "At station",
+      "place": "Yorba Linda Station 10",
+      "lat": 33.89145,
+      "lng": -117.8119,
+      "dest": null
+    },
+    "medic-12": {
+      "name": "Medic 12",
+      "status": "Available",
+      "place": "Placentia-Linda Hospital",
+      "lat": 33.8868,
+      "lng": -117.8428,
+      "dest": null
+    },
+    "medic-3": {
+      "name": "Medic 3",
+      "status": "En route",
+      "place": "Imperial Hwy, just west of you",
+      "lat": 33.9107,
+      "lng": -117.8635,
+      "dest": null
+    },
+    "ambulance-7": {
+      "name": "Ambulance 7",
+      "status": "Available",
+      "place": "Home Depot lot, Imperial Hwy",
+      "lat": 33.9124,
+      "lng": -117.8668,
+      "dest": null
+    },
+    "ladder-2": {
+      "name": "Ladder 2",
+      "status": "At station",
+      "place": "Placentia Station 2",
+      "lat": 33.8905,
+      "lng": -117.854,
+      "dest": null
+    },
+    "rescue-2": {
+      "name": "Rescue 2",
+      "status": "On scene",
+      "place": "Tri-City Park",
+      "lat": 33.9052,
+      "lng": -117.8715,
+      "dest": null
+    },
+    "hazmat-1": {
+      "name": "Hazmat 1",
+      "status": "At station",
+      "place": "Brea Station 3",
+      "lat": 33.92405,
+      "lng": -117.8643,
+      "dest": null
+    },
+    "tanker-5": {
+      "name": "Tanker 5",
+      "status": "At station",
+      "place": "Brea Station 4",
+      "lat": 33.9278,
+      "lng": -117.8036,
+      "dest": null
+    },
+    "patrol-3": {
+      "name": "Patrol 3",
+      "status": "Available",
+      "place": "Brea Police",
+      "lat": 33.9166,
+      "lng": -117.8885,
+      "dest": null
+    }
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project SLOC</title>
+    <meta
+      name="description"
+      content="Project SLOC front screen. Header, side menu, live map, and footer links."
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand-block">
+          <button type="button" class="browse" id="browse">Browse</button>
+          <a class="brand" href="#live" data-view="live">SLOC</a>
+        </div>
+
+        <form class="search" id="search-form" role="search">
+          <label class="visually-hidden" for="search">Search stationary vehicles</label>
+          <input id="search" type="search" placeholder="Search" autocomplete="off" />
+          <button type="submit" aria-label="Search">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <path d="M10.5 10.5 L14 14" fill="none" stroke="currentColor" stroke-width="1.4" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="utilities">
+          <p class="util-meta">
+            <span>Dispatch</span>
+            <a href="#email" data-note="Email is not connected yet.">Email</a>
+            <a href="#login" data-note="Log in is not set up yet.">Log in</a>
+          </p>
+          <a class="util-strong" href="#runs" data-view="runs">Active</a>
+          <a class="util-strong" href="#history" data-view="history">History</a>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidemenu" id="sidemenu" aria-label="Menu">
+          <nav class="menu-list" id="menu-list" aria-label="Views and units">
+            <section class="menu-group">
+              <h2 class="menu-title">Now</h2>
+              <div class="menu-links">
+                <a href="#live" data-view="live" class="is-active" aria-current="page">Live map</a>
+                <a href="#runs" data-view="runs">Active runs</a>
+                <a href="#alerts" data-view="alerts">Alerts</a>
+              </div>
+            </section>
+            <section class="menu-group">
+              <h2 class="menu-title">On a run</h2>
+              <div class="menu-links">
+                <a href="#en-route" data-view="en-route">En route</a>
+                <a href="#on-scene" data-view="on-scene">On scene</a>
+                <a href="#available" data-view="available">Available</a>
+              </div>
+            </section>
+            <section class="menu-group">
+              <h2 class="menu-title">Places</h2>
+              <div class="menu-links">
+                <a href="#stations" data-view="stations">Fire stations</a>
+                <a href="#hospitals" data-view="hospitals">Hospitals</a>
+                <a href="#police" data-view="police">Police</a>
+              </div>
+            </section>
+            <section class="menu-group">
+              <h2 class="menu-title">Fleet</h2>
+              <p class="menu-sub">Command</p>
+              <div class="menu-links">
+                <button type="button" class="vehicle" data-vehicle="battalion-1">Battalion 1</button>
+                <button type="button" class="vehicle" data-vehicle="chief-1">Chief 1</button>
+              </div>
+              <p class="menu-sub">Engines</p>
+              <div class="menu-links">
+                <button type="button" class="vehicle" data-vehicle="engine-1">Engine 1</button>
+                <button type="button" class="vehicle" data-vehicle="engine-2">Engine 2</button>
+                <button type="button" class="vehicle" data-vehicle="engine-3">Engine 3</button>
+                <button type="button" class="vehicle" data-vehicle="engine-4">Engine 4</button>
+                <button type="button" class="vehicle" data-vehicle="engine-7">Engine 7</button>
+                <button type="button" class="vehicle" data-vehicle="engine-10">Engine 10</button>
+              </div>
+              <p class="menu-sub">Medical</p>
+              <div class="menu-links">
+                <button type="button" class="vehicle" data-vehicle="medic-12">Medic 12</button>
+                <button type="button" class="vehicle" data-vehicle="medic-3">Medic 3</button>
+                <button type="button" class="vehicle" data-vehicle="ambulance-7">Ambulance 7</button>
+              </div>
+              <p class="menu-sub">Special</p>
+              <div class="menu-links">
+                <button type="button" class="vehicle" data-vehicle="ladder-2">Ladder 2</button>
+                <button type="button" class="vehicle" data-vehicle="rescue-2">Rescue 2</button>
+                <button type="button" class="vehicle" data-vehicle="hazmat-1">Hazmat 1</button>
+                <button type="button" class="vehicle" data-vehicle="tanker-5">Tanker 5</button>
+                <button type="button" class="vehicle" data-vehicle="patrol-3">Patrol 3</button>
+              </div>
+            </section>
+            <section class="menu-group">
+              <h2 class="menu-title">Records</h2>
+              <div class="menu-links">
+                <a href="#reports" data-view="reports">Reports</a>
+                <a href="#history" data-view="history">History</a>
+                <a href="#settings" data-view="settings">Settings</a>
+              </div>
+            </section>
+          </nav>
+          <p class="menu-empty" id="menu-empty" hidden>No matches.</p>
+        </aside>
+
+        <main class="display" id="display">
+          <h1 class="visually-hidden">Project SLOC</h1>
+          <div id="map" class="map-frame" role="application" aria-label="Map of your area"></div>
+          <button type="button" class="locate" id="locate">Use my location</button>
+          <p class="map-card" id="map-card"></p>
+        </main>
+      </div>
+
+      <footer class="bottom">
+        <nav class="bottom-links" aria-label="Important links">
+          <a href="#live" data-view="live">Home</a>
+          <a href="#units" data-view="units">Units</a>
+          <a href="#destinations" data-view="destinations">Destinations</a>
+          <a href="#dispatch" data-view="dispatch">Dispatch</a>
+          <a href="#history" data-view="history">History</a>
+          <a href="#stations" data-view="stations">Stations</a>
+          <a href="#help" data-view="help">Help</a>
+          <a href="#settings" data-view="settings">Settings</a>
+        </nav>
+        <p class="bottom-note">Project SLOC keeps this board on this device.</p>
+      </footer>
+    </div>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
