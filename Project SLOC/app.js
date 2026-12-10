@@ -40,6 +40,16 @@
   // Add each new feature at the top. submitted is when it was asked for.
   const FEATURES = [
     {
+      name: "No lateral scroll",
+      submitted: "2026-12-10T06:46:00Z",
+      summary: "Page width is locked to the viewport so the board no longer scrolls sideways on desktop or mobile.",
+    },
+    {
+      name: "GitHub feature workflow",
+      submitted: "2026-12-10T06:43:00Z",
+      summary: "All work stays in the GitHub repo. Every feature change is pushed there and logged on this Features page.",
+    },
+    {
       name: "Leaflet map API pack",
       submitted: "2026-12-10T06:36:00Z",
       summary: "Map, markers, UI overlays, raster, vector, groups, controls, basic types, CRS, utilities, and base classes are all available from the map toolbar and this Features list.",
