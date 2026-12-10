@@ -22,6 +22,9 @@ html,
 body {
   margin: 0;
   min-height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -29,6 +32,7 @@ body {
   color: var(--ink);
   background: var(--canvas);
   line-height: 1.4;
+  overflow-x: hidden;
 }
 
 button,
@@ -40,10 +44,13 @@ select {
 
 .app {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   display: grid;
   grid-template-rows: auto 1fr;
   background: var(--paper);
   border: 3px solid var(--line);
+  overflow-x: clip;
 }
 
 .topbar {
@@ -159,7 +166,9 @@ select {
   margin: 1rem;
   border: 3px solid var(--accent);
   min-height: calc(100vh - 7.5rem);
+  max-width: 100%;
   padding: 1.25rem 1.35rem 1.5rem;
+  overflow-x: auto;
 }
 
 .stage-head h1 {
