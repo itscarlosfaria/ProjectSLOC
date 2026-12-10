@@ -25,8 +25,8 @@
         </div>
 
         <form class="search" id="search-form" role="search">
-          <label class="visually-hidden" for="search">Search stationary vehicles</label>
-          <input id="search" type="search" placeholder="Search" autocomplete="off" />
+          <label class="visually-hidden" for="search">Search or ZIP code</label>
+          <input id="search" type="search" placeholder="Search or ZIP" autocomplete="off" inputmode="search" />
           <button type="submit" aria-label="Search">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4" />
@@ -42,7 +42,7 @@
             <a href="#login" data-note="Log in is not set up yet.">Log in</a>
           </p>
           <a class="util-strong" href="#runs" data-view="runs">Active</a>
-          <a class="util-strong" href="#history" data-view="history">History</a>
+          <a class="util-strong" href="#history" data-view="history" data-page="history">History</a>
         </div>
       </header>
 
@@ -108,8 +108,9 @@
               <h2 class="menu-title">Records</h2>
               <div class="menu-links">
                 <a href="#reports" data-view="reports">Reports</a>
-                <a href="#history" data-view="history">History</a>
-                <a href="#settings" data-view="settings">Settings</a>
+                <a href="#history" data-view="history" data-page="history">History</a>
+                <a href="#features" data-view="features" data-page="features">Features</a>
+                <a href="#settings" data-view="settings" data-page="settings">Settings</a>
               </div>
             </section>
           </nav>
@@ -119,21 +120,51 @@
         <main class="display" id="display">
           <h1 class="visually-hidden">Project SLOC</h1>
           <div id="map" class="map-frame" role="application" aria-label="Map of your area"></div>
+          <div class="map-tools" id="map-tools" role="toolbar" aria-label="Map tools">
+            <button type="button" data-tool="you" title="Center on your location">You</button>
+            <button type="button" data-tool="fleet" title="Fit every unit on the map">Fleet</button>
+            <button type="button" data-tool="home" title="Return to the city view">Home</button>
+            <button type="button" data-tool="measure" title="Measure the distance between two clicks" aria-pressed="false">Measure</button>
+            <button type="button" data-tool="aerial" title="Switch between the street map and an aerial photo" aria-pressed="false">Aerial</button>
+            <button type="button" data-tool="copy" title="Copy the map center, or the last measurement">Copy</button>
+            <button type="button" data-tool="clear" title="Clear measurement and closest-unit lines">Clear</button>
+          </div>
           <button type="button" class="locate" id="locate">Use my location</button>
           <p class="map-card" id="map-card"></p>
+          <section class="sheet" id="sheet" hidden aria-labelledby="sheet-title"></section>
+          <aside class="unit-panel" id="unit-panel" aria-hidden="true" aria-labelledby="unit-panel-name">
+            <div class="unit-panel-head">
+              <div class="unit-panel-id">
+                <h2 id="unit-panel-name">Unit</h2>
+                <p id="unit-panel-type"></p>
+              </div>
+              <p class="unit-panel-status" id="unit-panel-status"></p>
+              <button type="button" class="unit-panel-close" id="unit-panel-close" aria-label="Close">×</button>
+            </div>
+            <div class="cam">
+              <div id="unit-cam" class="unit-cam" role="img" aria-label="Live camera following this unit"></div>
+              <div class="cam-live"><span class="cam-dot" aria-hidden="true"></span> Live cam</div>
+              <div class="cam-hud">
+                <p id="unit-cam-caption"></p>
+                <p id="unit-cam-osd"></p>
+              </div>
+            </div>
+            <dl class="unit-facts" id="unit-facts"></dl>
+          </aside>
         </main>
       </div>
 
       <footer class="bottom">
         <nav class="bottom-links" aria-label="Important links">
-          <a href="#live" data-view="live">Home</a>
-          <a href="#units" data-view="units">Units</a>
-          <a href="#destinations" data-view="destinations">Destinations</a>
-          <a href="#dispatch" data-view="dispatch">Dispatch</a>
-          <a href="#history" data-view="history">History</a>
-          <a href="#stations" data-view="stations">Stations</a>
-          <a href="#help" data-view="help">Help</a>
-          <a href="#settings" data-view="settings">Settings</a>
+          <a href="#live" data-view="live" class="is-active" aria-current="page">Home</a>
+          <a href="#units" data-page="units">Units</a>
+          <a href="#destinations" data-page="destinations">Destinations</a>
+          <a href="#dispatch" data-page="dispatch">Dispatch</a>
+          <a href="#history" data-page="history">History</a>
+          <a href="#stations" data-page="stations">Stations</a>
+          <a href="#help" data-page="help">Help</a>
+          <a href="#settings" data-page="settings">Settings</a>
+          <a href="#features" data-page="features">Features</a>
         </nav>
         <p class="bottom-note">Project SLOC keeps this board on this device.</p>
       </footer>

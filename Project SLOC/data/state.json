@@ -120,23 +120,26 @@
       "place": "Brea Civic Center",
       "lat": 33.9174,
       "lng": -117.8886,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "chief-1": {
       "name": "Chief 1",
-      "status": "Staging",
-      "place": "Rose Dr, south of you",
-      "lat": 33.9068,
-      "lng": -117.8524,
-      "dest": null
+      "status": "On scene",
+      "place": "Dropped pin",
+      "lat": 33.91487227358806,
+      "lng": -117.83991336822511,
+      "dest": null,
+      "lightsOnAt": 1796879242.1541607
     },
     "engine-1": {
       "name": "Engine 1",
-      "status": "At station",
-      "place": "Brea Station 1",
-      "lat": 33.92735,
-      "lng": -117.9064,
-      "dest": null
+      "status": "On scene",
+      "place": "Placentia Station 1",
+      "lat": 33.871885,
+      "lng": -117.8704071,
+      "dest": null,
+      "lightsOnAt": 1796878803.4860804
     },
     "engine-2": {
       "name": "Engine 2",
@@ -144,7 +147,8 @@
       "place": "Brea Station 2",
       "lat": 33.92155,
       "lng": -117.8972,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "engine-3": {
       "name": "Engine 3",
@@ -152,7 +156,8 @@
       "place": "Brea Station 3",
       "lat": 33.9244,
       "lng": -117.8634,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "engine-4": {
       "name": "Engine 4",
@@ -160,15 +165,17 @@
       "place": "Brea Station 4",
       "lat": 33.9282,
       "lng": -117.8028,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "engine-7": {
       "name": "Engine 7",
-      "status": "En route",
-      "place": "Imperial Hwy, east of you",
-      "lat": 33.9096,
-      "lng": -117.8488,
-      "dest": null
+      "status": "On scene",
+      "place": "Dropped pin",
+      "lat": 33.906214224469984,
+      "lng": -117.86077022552492,
+      "dest": null,
+      "lightsOnAt": 1796878413.4860804
     },
     "engine-10": {
       "name": "Engine 10",
@@ -176,7 +183,8 @@
       "place": "Yorba Linda Station 10",
       "lat": 33.89145,
       "lng": -117.8119,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "medic-12": {
       "name": "Medic 12",
@@ -184,15 +192,17 @@
       "place": "Placentia-Linda Hospital",
       "lat": 33.8868,
       "lng": -117.8428,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "medic-3": {
       "name": "Medic 3",
-      "status": "En route",
-      "place": "Imperial Hwy, just west of you",
-      "lat": 33.9107,
-      "lng": -117.8635,
-      "dest": null
+      "status": "On scene",
+      "place": "Dropped pin",
+      "lat": 33.85414342947755,
+      "lng": -117.87832260131837,
+      "dest": null,
+      "lightsOnAt": 1796879274.1243184
     },
     "ambulance-7": {
       "name": "Ambulance 7",
@@ -200,7 +210,8 @@
       "place": "Home Depot lot, Imperial Hwy",
       "lat": 33.9124,
       "lng": -117.8668,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "ladder-2": {
       "name": "Ladder 2",
@@ -208,15 +219,17 @@
       "place": "Placentia Station 2",
       "lat": 33.8905,
       "lng": -117.854,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "rescue-2": {
       "name": "Rescue 2",
       "status": "On scene",
-      "place": "Tri-City Park",
-      "lat": 33.9052,
-      "lng": -117.8715,
-      "dest": null
+      "place": "Dropped pin",
+      "lat": 33.90927947351302,
+      "lng": -117.86222934722902,
+      "dest": null,
+      "lightsOnAt": 1796879250.6304867
     },
     "hazmat-1": {
       "name": "Hazmat 1",
@@ -224,7 +237,8 @@
       "place": "Brea Station 3",
       "lat": 33.92405,
       "lng": -117.8643,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "tanker-5": {
       "name": "Tanker 5",
@@ -232,7 +246,8 @@
       "place": "Brea Station 4",
       "lat": 33.9278,
       "lng": -117.8036,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     },
     "patrol-3": {
       "name": "Patrol 3",
@@ -240,7 +255,94 @@
       "place": "Brea Police",
       "lat": 33.9166,
       "lng": -117.8885,
-      "dest": null
+      "dest": null,
+      "lightsOnAt": null
     }
-  }
+  },
+  "history": [
+    {
+      "at": "2026-12-10T05:08:34Z",
+      "kind": "arrived",
+      "unitId": "medic-3",
+      "unit": "Medic 3",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:54Z",
+      "kind": "dispatch",
+      "unitId": "medic-3",
+      "unit": "Medic 3",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:51Z",
+      "kind": "dispatch",
+      "unitId": "medic-3",
+      "unit": "Medic 3",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:45Z",
+      "kind": "dispatch",
+      "unitId": "medic-3",
+      "unit": "Medic 3",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:45Z",
+      "kind": "dispatch",
+      "unitId": "medic-3",
+      "unit": "Medic 3",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:36Z",
+      "kind": "arrived",
+      "unitId": "rescue-2",
+      "unit": "Rescue 2",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:35Z",
+      "kind": "dispatch",
+      "unitId": "medic-3",
+      "unit": "Medic 3",
+      "label": "Brea Station 2"
+    },
+    {
+      "at": "2026-12-10T05:07:34Z",
+      "kind": "arrived",
+      "unitId": "chief-1",
+      "unit": "Chief 1",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:30Z",
+      "kind": "dispatch",
+      "unitId": "rescue-2",
+      "unit": "Rescue 2",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:30Z",
+      "kind": "dispatch",
+      "unitId": "rescue-2",
+      "unit": "Rescue 2",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:28Z",
+      "kind": "dispatch",
+      "unitId": "rescue-2",
+      "unit": "Rescue 2",
+      "label": "Dropped pin"
+    },
+    {
+      "at": "2026-12-10T05:07:22Z",
+      "kind": "dispatch",
+      "unitId": "chief-1",
+      "unit": "Chief 1",
+      "label": "Dropped pin"
+    }
+  ]
 }
