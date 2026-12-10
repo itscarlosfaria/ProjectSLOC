@@ -1,20 +1,36 @@
-# Emergency Tracker
+# Project SLOC
 
-A local-first incident board for logging, prioritizing, and resolving emergencies. Data stays in your browser (`localStorage`) — nothing is uploaded.
+Emergency map board for units, destinations, dispatch, and history. The live app lives in `Project SLOC/`.
 
-## Open the app
+## Source of truth (read this first)
 
-Double-click `index.html`, or from this folder:
+**Work only from this GitHub repo:** [itscarlosfaria/ProjectSLOC](https://github.com/itscarlosfaria/ProjectSLOC).
 
-```powershell
-start index.html
+- Do **not** use a New Project folder, Origin temp repo, local-only copy, or any other clone as the place to build features.
+- Clone or open **this** repository, then work on the `feature` branch.
+- Every feature change must be **committed and pushed to `feature`** on GitHub so another computer can pick it up.
+- Every feature change must also be **logged on the Features page** in the app (`FEATURES` in `Project SLOC/app.js`), newest first, with name, summary, and `submitted` timestamp.
+
+## Branches
+
+| Branch | Role |
+|--------|------|
+| `feature` | Active development. All new work lands here. |
+| `main` | Stable baseline. |
+
+## Run locally
+
+```bash
+cd "Project SLOC"
+python3 server.py
 ```
 
-## Verify
+Then open http://127.0.0.1:8765
 
-1. The page loads with **Emergency Tracker** in the header and a sample incident on the board.
-2. Add an incident (title required). It appears at the top of the board and the Open count increases.
-3. Use **Monitoring** / **Resolved** on an item — the status badge and summary chips update.
-4. Filter with the chips and search box; the empty state appears when nothing matches.
-5. Refresh the page — your incidents are still there.
-6. **Delete** removes an item after confirmation.
+## Agent checklist for each feature
+
+1. Confirm the working tree is **this** GitHub repo on branch `feature`.
+2. Implement the change in `Project SLOC/`.
+3. Add a top entry to the Features page list in `app.js`.
+4. Commit with a clear message.
+5. Push to `origin/feature`.

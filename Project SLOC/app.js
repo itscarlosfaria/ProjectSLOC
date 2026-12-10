@@ -40,6 +40,11 @@
   // Add each new feature at the top. submitted is when it was asked for.
   const FEATURES = [
     {
+      name: "GitHub feature workflow",
+      submitted: "2026-12-10T06:43:00Z",
+      summary: "All work stays in the GitHub repo on the feature branch. Every feature change is pushed there and logged on this Features page.",
+    },
+    {
       name: "Features",
       submitted: "2026-12-10T05:33:00Z",
       summary: "Lists every feature with the date and time it was submitted, so you can look back and then keep going.",
