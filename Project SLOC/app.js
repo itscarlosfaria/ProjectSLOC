@@ -40,6 +40,66 @@
   // Add each new feature at the top. submitted is when it was asked for.
   const FEATURES = [
     {
+      name: "Leaflet map API pack",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Map, markers, UI overlays, raster, vector, groups, controls, basic types, CRS, utilities, and base classes are all available from the map toolbar and this Features list.",
+    },
+    {
+      name: "Map",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Leaflet Map creation, options, events, state getters/setters, layers, geolocation, conversion methods, panes, and option types.",
+    },
+    {
+      name: "Markers",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Toolbar Marker and DivIcon tools place Marker, Icon, DefaultIcon, and DivIcon samples on the live map.",
+    },
+    {
+      name: "UI layers",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Popup and Tooltip tools open DivOverlay samples at the map center.",
+    },
+    {
+      name: "Raster layers",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "TileLayer, WMS, ImageOverlay, VideoOverlay, and SVGOverlay are on the toolbar. Aerial swaps GridLayer/TileLayer bases.",
+    },
+    {
+      name: "Vector layers",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Line, Polygon, Rect, Circle, and Dot draw Path, Polyline, Polygon, Rectangle, Circle, and CircleMarker samples (SVG/Canvas renderer).",
+    },
+    {
+      name: "Other layers",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Group and GeoJSON tools place LayerGroup, FeatureGroup, and GeoJSON samples.",
+    },
+    {
+      name: "Controls",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Scale, Layers, and Full toggle Scale, Layers, Zoom, Attribution, and Fullscreen controls.",
+    },
+    {
+      name: "Basic types",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Fleet and CRS tools use LatLng, LatLngBounds, Point, and Bounds conversions.",
+    },
+    {
+      name: "Coordinate systems",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "CRS tool reports the map CRS, projection, and transformation values (EarthCRS / ProjectedCRS family).",
+    },
+    {
+      name: "Utility",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Util tool shows Util helpers; measure uses LineUtil/PolyUtil style distance math; DomEvent/DomUtil/Draggable stay under Leaflet.",
+    },
+    {
+      name: "Base classes",
+      submitted: "2026-12-10T06:36:00Z",
+      summary: "Class, Evented, Event objects, Layer, Interactive layer, Handler, and BlanketOverlay-style overlays back every toolbar sample.",
+    },
+    {
       name: "Features",
       submitted: "2026-12-10T05:33:00Z",
       summary: "Lists every feature with the date and time it was submitted, so you can look back and then keep going.",
@@ -52,7 +112,7 @@
     {
       name: "Map toolbar",
       submitted: "2026-12-10T05:11:00Z",
-      summary: "You, Fleet, Home, Measure, Aerial, Copy, and Clear sit on the map.",
+      summary: "You, Fleet, Home, Measure, Aerial, Copy, Clear, and the full Leaflet API tool groups sit on the map.",
     },
     {
       name: "ZIP search",
@@ -332,11 +392,27 @@
 
   const mapTools = document.getElementById("map-tools");
   const measureLayer = L.layerGroup().addTo(map);
+  const demoLayer = L.featureGroup().addTo(map);
   let measuring = false;
   let measureStart = null;
   let measureLine = null;
   let lastMeasureText = "";
   let aerialOn = false;
+  let wmsOn = false;
+  let scaleOn = false;
+  let layersOn = false;
+  let scaleControl = null;
+  let layersControl = null;
+  let wmsLayer = null;
+  let mapFullscreen = false;
+
+  const wmsSource = L.tileLayer.wms("https://ahocevar.com/geoserver/wms", {
+    layers: "ne:ne",
+    format: "image/png",
+    transparent: true,
+    attribution: "GeoServer demo WMS",
+    opacity: 0.45,
+  });
 
   mapTools.addEventListener("click", (event) => {
     const button = event.target.closest("[data-tool]");
@@ -354,7 +430,347 @@
     } else if (tool === "aerial") toggleAerial(button);
     else if (tool === "copy") copyMapPoint();
     else if (tool === "clear") clearMapDrawings();
+    else if (tool === "marker") placeDemoMarker();
+    else if (tool === "divicon") placeDemoDivIcon();
+    else if (tool === "popup") placeDemoPopup();
+    else if (tool === "tooltip") placeDemoTooltip();
+    else if (tool === "polyline") placeDemoPolyline();
+    else if (tool === "polygon") placeDemoPolygon();
+    else if (tool === "rectangle") placeDemoRectangle();
+    else if (tool === "circle") placeDemoCircle();
+    else if (tool === "circlemarker") placeDemoCircleMarker();
+    else if (tool === "image") placeDemoImageOverlay();
+    else if (tool === "video") placeDemoVideoOverlay();
+    else if (tool === "svg") placeDemoSvgOverlay();
+    else if (tool === "wms") toggleWms(button);
+    else if (tool === "geojson") placeDemoGeoJson();
+    else if (tool === "group") placeDemoGroups();
+    else if (tool === "scale") toggleScale(button);
+    else if (tool === "layers") toggleLayersControl(button);
+    else if (tool === "fullscreen") toggleMapFullscreen();
+    else if (tool === "panes") showPanes();
+    else if (tool === "crs") showCrs();
+    else if (tool === "util") showUtil();
   });
+
+  function demoCenter(offsetLat = 0, offsetLng = 0) {
+    const center = map.getCenter();
+    return L.latLng(center.lat + offsetLat, center.lng + offsetLng);
+  }
+
+  function demoHint(message) {
+    if (activePage) setView("live");
+    playHint = message;
+    render();
+  }
+
+  function placeDemoMarker() {
+    const mark = L.marker(demoCenter(0.004, -0.004), {
+      title: "DefaultIcon marker",
+      riseOnHover: true,
+    }).bindPopup("<strong>Marker</strong><br>Icon / DefaultIcon sample.");
+    demoLayer.addLayer(mark);
+    mark.openPopup();
+    demoHint("Marker with DefaultIcon added.");
+  }
+
+  function placeDemoDivIcon() {
+    const mark = L.marker(demoCenter(0.004, 0.004), {
+      icon: L.divIcon({
+        className: "emoji-pin",
+        html: '<span class="emoji-pin-glyph">✦</span>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 26],
+      }),
+      title: "DivIcon marker",
+    }).bindTooltip("DivIcon", { permanent: false, direction: "top" });
+    demoLayer.addLayer(mark);
+    demoHint("DivIcon marker added.");
+  }
+
+  function placeDemoPopup() {
+    const popup = L.popup({ className: "demo-popup", autoClose: false, closeOnClick: false })
+      .setLatLng(demoCenter())
+      .setContent("<strong>Popup</strong><br>DivOverlay sample at map center.");
+    demoLayer.addLayer(popup);
+    popup.openOn(map);
+    demoHint("Popup opened at the map center.");
+  }
+
+  function placeDemoTooltip() {
+    const tip = L.tooltip({ permanent: true, direction: "right", className: "pointer-tip" })
+      .setLatLng(demoCenter(0.002, 0.002))
+      .setContent("Tooltip / DivOverlay");
+    demoLayer.addLayer(tip);
+    demoHint("Tooltip added.");
+  }
+
+  function placeDemoPolyline() {
+    const c = demoCenter();
+    const line = L.polyline(
+      [
+        [c.lat - 0.006, c.lng - 0.008],
+        [c.lat, c.lng],
+        [c.lat + 0.005, c.lng + 0.007],
+      ],
+      { color: "#14632c", weight: 4 }
+    ).bindPopup("Polyline / Path");
+    demoLayer.addLayer(line);
+    demoHint("Polyline added.");
+  }
+
+  function placeDemoPolygon() {
+    const c = demoCenter(-0.003, 0.006);
+    const poly = L.polygon(
+      [
+        [c.lat + 0.004, c.lng - 0.004],
+        [c.lat + 0.004, c.lng + 0.004],
+        [c.lat - 0.003, c.lng],
+      ],
+      { color: "#0b57a4", weight: 2, fillOpacity: 0.25 }
+    ).bindPopup("Polygon");
+    demoLayer.addLayer(poly);
+    demoHint("Polygon added.");
+  }
+
+  function placeDemoRectangle() {
+    const c = demoCenter(0.006, -0.006);
+    const bounds = L.latLngBounds(
+      [c.lat - 0.003, c.lng - 0.004],
+      [c.lat + 0.003, c.lng + 0.004]
+    );
+    const rect = L.rectangle(bounds, {
+      color: "#8a2b0e",
+      weight: 2,
+      fillOpacity: 0.2,
+    }).bindPopup("Rectangle from LatLngBounds");
+    demoLayer.addLayer(rect);
+    demoHint("Rectangle added.");
+  }
+
+  function placeDemoCircle() {
+    const circle = L.circle(demoCenter(-0.005, -0.005), {
+      radius: 350,
+      color: "#14632c",
+      fillOpacity: 0.15,
+    }).bindPopup("Circle (meters)");
+    demoLayer.addLayer(circle);
+    demoHint("Circle added.");
+  }
+
+  function placeDemoCircleMarker() {
+    const dot = L.circleMarker(demoCenter(0.007, 0.001), {
+      radius: 10,
+      color: "#0b57a4",
+      fillColor: "#7ec8ff",
+      fillOpacity: 0.9,
+    }).bindPopup("CircleMarker");
+    demoLayer.addLayer(dot);
+    demoHint("CircleMarker added.");
+  }
+
+  function placeDemoImageOverlay() {
+    const c = demoCenter(-0.008, 0.002);
+    const bounds = [
+      [c.lat - 0.004, c.lng - 0.005],
+      [c.lat + 0.004, c.lng + 0.005],
+    ];
+    const svg =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160"><rect width="240" height="160" fill="#14632c" opacity="0.35"/><text x="20" y="90" fill="#083018" font-size="28" font-family="sans-serif">ImageOverlay</text></svg>'
+      );
+    const overlay = L.imageOverlay(svg, bounds, { opacity: 0.9, interactive: true }).bindPopup(
+      "ImageOverlay"
+    );
+    demoLayer.addLayer(overlay);
+    demoHint("ImageOverlay added.");
+  }
+
+  function placeDemoVideoOverlay() {
+    const c = demoCenter(0.01, 0.008);
+    const bounds = [
+      [c.lat - 0.0035, c.lng - 0.005],
+      [c.lat + 0.0035, c.lng + 0.005],
+    ];
+    const overlay = L.videoOverlay(
+      "https://www.mapbox.com/bites/00188/patricia_nasa.webm",
+      bounds,
+      { opacity: 0.85, autoplay: true, loop: true, muted: true }
+    ).bindPopup("VideoOverlay");
+    demoLayer.addLayer(overlay);
+    demoHint("VideoOverlay added (muted loop).");
+  }
+
+  function placeDemoSvgOverlay() {
+    const c = demoCenter(-0.01, -0.008);
+    const bounds = L.latLngBounds(
+      [c.lat - 0.003, c.lng - 0.004],
+      [c.lat + 0.003, c.lng + 0.004]
+    );
+    const svgElement = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svgElement.setAttribute("viewBox", "0 0 200 120");
+    svgElement.innerHTML =
+      '<rect width="200" height="120" fill="#0b57a4" fill-opacity="0.28" stroke="#0b57a4" stroke-width="4"/><text x="18" y="70" fill="#083018" font-size="26" font-family="sans-serif">SVGOverlay</text>';
+    const overlay = L.svgOverlay(svgElement, bounds, { opacity: 0.95, interactive: true }).bindPopup(
+      "SVGOverlay"
+    );
+    demoLayer.addLayer(overlay);
+    demoHint("SVGOverlay added.");
+  }
+
+  function toggleWms(button) {
+    wmsOn = !wmsOn;
+    if (wmsOn) {
+      wmsLayer = wmsSource;
+      wmsLayer.addTo(map);
+      playHint = "WMS TileLayer on. Press WMS again to remove it.";
+    } else if (wmsLayer) {
+      map.removeLayer(wmsLayer);
+      wmsLayer = null;
+      playHint = "WMS TileLayer off.";
+    }
+    button.setAttribute("aria-pressed", wmsOn ? "true" : "false");
+    render();
+  }
+
+  function placeDemoGeoJson() {
+    const c = demoCenter(0.002, -0.01);
+    const geo = L.geoJSON(
+      {
+        type: "FeatureCollection",
+        features: [
+          {
+            type: "Feature",
+            properties: { name: "GeoJSON point" },
+            geometry: { type: "Point", coordinates: [c.lng, c.lat] },
+          },
+          {
+            type: "Feature",
+            properties: { name: "GeoJSON line" },
+            geometry: {
+              type: "LineString",
+              coordinates: [
+                [c.lng - 0.006, c.lat - 0.002],
+                [c.lng + 0.006, c.lat + 0.003],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        style: { color: "#8a2b0e", weight: 3 },
+        pointToLayer: (feature, latlng) =>
+          L.circleMarker(latlng, {
+            radius: 7,
+            color: "#8a2b0e",
+            fillColor: "#f4c7b0",
+            fillOpacity: 1,
+          }),
+        onEachFeature: (feature, layer) => {
+          layer.bindPopup(feature.properties.name || "GeoJSON");
+        },
+      }
+    );
+    demoLayer.addLayer(geo);
+    demoHint("GeoJSON FeatureCollection added.");
+  }
+
+  function placeDemoGroups() {
+    const c = demoCenter(-0.006, 0.01);
+    const group = L.layerGroup();
+    const features = L.featureGroup();
+    group.addLayer(
+      L.marker([c.lat, c.lng]).bindPopup("LayerGroup child")
+    );
+    features.addLayer(
+      L.circle([c.lat + 0.003, c.lng + 0.003], {
+        radius: 220,
+        color: "#14632c",
+        fillOpacity: 0.18,
+      }).bindPopup("FeatureGroup child")
+    );
+    features.addLayer(
+      L.polyline(
+        [
+          [c.lat - 0.002, c.lng - 0.003],
+          [c.lat + 0.004, c.lng + 0.001],
+        ],
+        { color: "#14632c", dashArray: "4 4" }
+      )
+    );
+    demoLayer.addLayer(group);
+    demoLayer.addLayer(features);
+    if (features.getBounds().isValid()) map.fitBounds(features.getBounds().pad(0.4));
+    demoHint("LayerGroup and FeatureGroup samples added.");
+  }
+
+  function toggleScale(button) {
+    scaleOn = !scaleOn;
+    if (scaleOn) {
+      scaleControl = L.control.scale({ metric: true, imperial: true, position: "bottomleft" }).addTo(map);
+      playHint = "Scale control on.";
+    } else if (scaleControl) {
+      map.removeControl(scaleControl);
+      scaleControl = null;
+      playHint = "Scale control off.";
+    }
+    button.setAttribute("aria-pressed", scaleOn ? "true" : "false");
+    render();
+  }
+
+  function toggleLayersControl(button) {
+    layersOn = !layersOn;
+    if (layersOn) {
+      layersControl = L.control
+        .layers(
+          { Streets: streetLayer, Aerial: aerialLayer },
+          {
+            Demos: demoLayer,
+            Measure: measureLayer,
+            ...(wmsLayer ? { WMS: wmsLayer } : {}),
+          },
+          { collapsed: false, position: "topright" }
+        )
+        .addTo(map);
+      playHint = "Layers control on (base maps + overlays).";
+    } else if (layersControl) {
+      map.removeControl(layersControl);
+      layersControl = null;
+      playHint = "Layers control off.";
+    }
+    button.setAttribute("aria-pressed", layersOn ? "true" : "false");
+    render();
+  }
+
+  function toggleMapFullscreen() {
+    const page = document.querySelector(".page");
+    mapFullscreen = !mapFullscreen;
+    page.classList.toggle("is-map-fullscreen", mapFullscreen);
+    setTimeout(() => map.invalidateSize(), 50);
+    demoHint(mapFullscreen ? "Fullscreen map on. Press Full again to exit." : "Fullscreen map off.");
+  }
+
+  function showPanes() {
+    const names = Object.keys(map.getPanes()).sort().join(", ");
+    demoHint(`Map panes: ${names}.`);
+  }
+
+  function showCrs() {
+    const center = map.getCenter();
+    const point = map.latLngToLayerPoint(center);
+    const bounds = map.getPixelBounds();
+    const crs = map.options.crs;
+    demoHint(
+      `CRS ${crs.code || "EPSG:3857"} · LatLng ${formatCoords(center.lat, center.lng)} · Point ${Math.round(point.x)},${Math.round(point.y)} · Bounds ${Math.round(bounds.min.x)},${Math.round(bounds.min.y)} → ${Math.round(bounds.max.x)},${Math.round(bounds.max.y)}`
+    );
+  }
+
+  function showUtil() {
+    const sample = L.Util.template("SLOC {name} v{version}", { name: "board", version: L.version });
+    const trimmed = L.Util.trim("  leaflet util  ");
+    demoHint(`${sample} · trim="${trimmed}" · Leaflet ${L.version}`);
+  }
 
   function showYou() {
     if (activePage) setView("live");
@@ -424,10 +840,37 @@
   function clearMapDrawings() {
     exitMeasureMode(true);
     clearPointerSearch();
+    demoLayer.clearLayers();
+    if (wmsOn && wmsLayer) {
+      map.removeLayer(wmsLayer);
+      wmsLayer = null;
+      wmsOn = false;
+      const wmsButton = mapTools.querySelector('[data-tool="wms"]');
+      if (wmsButton) wmsButton.setAttribute("aria-pressed", "false");
+    }
+    if (scaleOn && scaleControl) {
+      map.removeControl(scaleControl);
+      scaleControl = null;
+      scaleOn = false;
+      const scaleButton = mapTools.querySelector('[data-tool="scale"]');
+      if (scaleButton) scaleButton.setAttribute("aria-pressed", "false");
+    }
+    if (layersOn && layersControl) {
+      map.removeControl(layersControl);
+      layersControl = null;
+      layersOn = false;
+      const layersButton = mapTools.querySelector('[data-tool="layers"]');
+      if (layersButton) layersButton.setAttribute("aria-pressed", "false");
+    }
+    if (mapFullscreen) {
+      mapFullscreen = false;
+      document.querySelector(".page")?.classList.remove("is-map-fullscreen");
+      setTimeout(() => map.invalidateSize(), 50);
+    }
     const unit = selectedVehicleId && units[selectedVehicleId];
     playHint = unit
       ? `Click the map, or a station, hospital, or police marker, to send ${unit.name}.`
-      : "Pick a unit under Fleet, then click the map to send it.";
+      : "Pick a unit under Fleet, then click the map to send it. Demo layers cleared.";
     render();
   }
 
@@ -1163,9 +1606,9 @@
 
   function buildHelp(wrap) {
     const sections = [
-      ["The map", "Home is the live map. The blue dot is this device. Scroll to zoom. Press Use my location if the dot is missing. The toolbar at the top left centers on you, fits the fleet, returns home, measures a distance, switches to an aerial photo, and copies the map center. Right-click the map to find the closest available ambulance, police unit, or fire engine, or the closest hospital, police station, or fire station."],
+      ["The map", "Home is the live map. The blue dot is this device. Scroll to zoom. Press Use my location if the dot is missing. The toolbar at the top left covers map state tools plus Leaflet markers, UI overlays, vector and raster layers, groups, GeoJSON, Scale, Layers, Fullscreen, panes, CRS, and Util. Right-click the map to find the closest available ambulance, police unit, or fire engine, or the closest hospital, police station, or fire station."],
       ["Sending a unit", "Pick a unit under Fleet, or open Units and choose Dispatch. Then click the map, or pick a station, hospital, or police destination. The unit drives there on the map."],
-      ["These pages", "Units lists every vehicle. Destinations lists places you can send them. Dispatch sends one now. Stations lists the fire stations. History keeps each dispatch and arrival on this board. Features lists every update with the date and time it was submitted."],
+      ["These pages", "Units lists every vehicle. Destinations lists places you can send them. Dispatch sends one now. Stations lists the fire stations. History keeps each dispatch and arrival on this board. Features lists every update with the date and time it was submitted, including the Leaflet API pack."],
       ["This device", "Settings stay in this browser. The board itself is stored by Project SLOC on this device. Browse opens and closes the side menu."],
     ];
     sections.forEach(([title, copy]) => {

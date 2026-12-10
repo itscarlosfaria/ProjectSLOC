@@ -41,8 +41,10 @@
             <a href="#email" data-note="Email is not connected yet.">Email</a>
             <a href="#login" data-note="Log in is not set up yet.">Log in</a>
           </p>
-          <a class="util-strong" href="#runs" data-view="runs">Active</a>
-          <a class="util-strong" href="#history" data-view="history" data-page="history">History</a>
+          <div class="util-strong-row">
+            <a class="util-strong" href="#history" data-view="history" data-page="history">History</a>
+            <a class="util-strong" href="#runs" data-view="runs">Active</a>
+          </div>
         </div>
       </header>
 
@@ -121,13 +123,44 @@
           <h1 class="visually-hidden">Project SLOC</h1>
           <div id="map" class="map-frame" role="application" aria-label="Map of your area"></div>
           <div class="map-tools" id="map-tools" role="toolbar" aria-label="Map tools">
-            <button type="button" data-tool="you" title="Center on your location">You</button>
-            <button type="button" data-tool="fleet" title="Fit every unit on the map">Fleet</button>
-            <button type="button" data-tool="home" title="Return to the city view">Home</button>
-            <button type="button" data-tool="measure" title="Measure the distance between two clicks" aria-pressed="false">Measure</button>
-            <button type="button" data-tool="aerial" title="Switch between the street map and an aerial photo" aria-pressed="false">Aerial</button>
-            <button type="button" data-tool="copy" title="Copy the map center, or the last measurement">Copy</button>
-            <button type="button" data-tool="clear" title="Clear measurement and closest-unit lines">Clear</button>
+            <div class="map-tool-group" role="group" aria-label="Map state">
+              <button type="button" data-tool="you" title="Geolocation: center on your location">You</button>
+              <button type="button" data-tool="fleet" title="Fit LatLngBounds around every unit">Fleet</button>
+              <button type="button" data-tool="home" title="Return to the city view">Home</button>
+              <button type="button" data-tool="measure" title="Polyline measure between two clicks" aria-pressed="false">Measure</button>
+              <button type="button" data-tool="aerial" title="Swap TileLayer base maps" aria-pressed="false">Aerial</button>
+              <button type="button" data-tool="copy" title="Copy map center LatLng">Copy</button>
+              <button type="button" data-tool="clear" title="Clear drawings and demo layers">Clear</button>
+            </div>
+            <div class="map-tool-group" role="group" aria-label="Markers and UI layers">
+              <button type="button" data-tool="marker" title="Marker with DefaultIcon">Marker</button>
+              <button type="button" data-tool="divicon" title="DivIcon marker">DivIcon</button>
+              <button type="button" data-tool="popup" title="Popup on the map center">Popup</button>
+              <button type="button" data-tool="tooltip" title="Tooltip on the map center">Tooltip</button>
+            </div>
+            <div class="map-tool-group" role="group" aria-label="Vector layers">
+              <button type="button" data-tool="polyline" title="Polyline">Line</button>
+              <button type="button" data-tool="polygon" title="Polygon">Polygon</button>
+              <button type="button" data-tool="rectangle" title="Rectangle">Rect</button>
+              <button type="button" data-tool="circle" title="Circle">Circle</button>
+              <button type="button" data-tool="circlemarker" title="CircleMarker">Dot</button>
+            </div>
+            <div class="map-tool-group" role="group" aria-label="Raster and other layers">
+              <button type="button" data-tool="image" title="ImageOverlay">Image</button>
+              <button type="button" data-tool="video" title="VideoOverlay">Video</button>
+              <button type="button" data-tool="svg" title="SVGOverlay">SVG</button>
+              <button type="button" data-tool="wms" title="WMS TileLayer" aria-pressed="false">WMS</button>
+              <button type="button" data-tool="geojson" title="GeoJSON layer">GeoJSON</button>
+              <button type="button" data-tool="group" title="LayerGroup and FeatureGroup">Group</button>
+            </div>
+            <div class="map-tool-group" role="group" aria-label="Controls">
+              <button type="button" data-tool="scale" title="Toggle Scale control" aria-pressed="false">Scale</button>
+              <button type="button" data-tool="layers" title="Toggle Layers control" aria-pressed="false">Layers</button>
+              <button type="button" data-tool="fullscreen" title="Fullscreen control">Full</button>
+              <button type="button" data-tool="panes" title="Show map panes">Panes</button>
+              <button type="button" data-tool="crs" title="Show CRS and Point conversion">CRS</button>
+              <button type="button" data-tool="util" title="Show Util helpers">Util</button>
+            </div>
           </div>
           <button type="button" class="locate" id="locate">Use my location</button>
           <p class="map-card" id="map-card"></p>
